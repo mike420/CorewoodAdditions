@@ -7,6 +7,14 @@
 </thead>
 <tbody>
   <tr>
+    <td>1.1.7</td>
+    <td>
+    <ul>
+      <li>Fixed asset bundle load error.</li>
+    </ul>
+    </td>
+  </tr>
+  <tr>
     <td>1.1.6</td>
     <td>
     <ul>
