@@ -7,6 +7,14 @@
 </thead>
 <tbody>
   <tr>
+    <td>1.1.6</td>
+    <td>
+    <ul>
+      <li>Fixed smoke error on HD Smelter, Charcoal Kiln and Frost Kiln.</li>
+    </ul>
+    </td>
+  </tr>
+  <tr>
     <td>1.1.5</td>
     <td>
     <ul>
