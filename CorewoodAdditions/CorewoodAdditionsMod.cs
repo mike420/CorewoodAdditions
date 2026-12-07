@@ -81,11 +81,41 @@ namespace CorewoodAdditions
 
         public static void LoadAssetBundles()
         {
-            cwadditions = AssetUtils.LoadAssetBundleFromResources(additionsBundle, Assembly.GetExecutingAssembly());
+            // From memory, not Jotunn's LoadAssetBundleFromResources: that loads from a stream it closes straight
+            // away, and Unity reads a compressed bundle's assets from it later ("ManagedStream object must be
+            // readable", "file is corrupted").
+            byte[] bytes = ReadResource(additionsBundle);
+            cwadditions = bytes != null ? AssetBundle.LoadFromMemory(bytes) : null;
             if (cwadditions == null)
             {
                 Jotunn.Logger.LogError("Failed to load asset bundle with name: " + additionsBundle);
             }
+        }
+
+        // The bytes of the embedded resource whose name ends with nameEnd, or null if there is none
+        private static byte[] ReadResource(string nameEnd)
+        {
+            Assembly assembly = Assembly.GetExecutingAssembly();
+            foreach (string name in assembly.GetManifestResourceNames())
+            {
+                if (!name.EndsWith(nameEnd, StringComparison.Ordinal))
+                {
+                    continue;
+                }
+                using (Stream stream = assembly.GetManifestResourceStream(name))
+                {
+                    if (stream == null)
+                    {
+                        return null;
+                    }
+                    using (MemoryStream memory = new MemoryStream())
+                    {
+                        stream.CopyTo(memory);
+                        return memory.ToArray();
+                    }
+                }
+            }
+            return null;
         }
 
         private void LoadCoreWoodAdditions()
