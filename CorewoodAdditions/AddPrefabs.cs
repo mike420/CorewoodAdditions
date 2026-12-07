@@ -391,6 +391,7 @@ namespace CorewoodAdditions
             StationSettings.Apply(component2, StationSettings.StationKind.Smelter);
             StationSettings.ApplyEnabled(gameObject);
             FixGuidePoints(gameObject, Smelters.Smelter);
+            UseVanillaSmoke(gameObject);
             PieceManager.Instance.AddPiece(customPiece);
             AddVanillaConversions(SmelterNewPrefabName, Smelters.Smelter);
         }
@@ -430,6 +431,7 @@ namespace CorewoodAdditions
             StationSettings.Apply(component2, StationSettings.StationKind.Kiln);
             StationSettings.ApplyEnabled(gameObject);
             FixGuidePoints(gameObject, Smelters.CharcoalKiln);
+            UseVanillaSmoke(gameObject);
             PieceManager.Instance.AddPiece(customPiece);
             AddVanillaConversions(KilnPrefabName, Smelters.CharcoalKiln);
         }
@@ -720,6 +722,7 @@ namespace CorewoodAdditions
             StationSettings.Apply(component2, StationSettings.StationKind.FrostKiln);
             StationSettings.ApplyEnabled(gameObject);
             FixGuidePoints(gameObject, VanillaFrostKilnPrefabName);
+            UseVanillaSmoke(gameObject);
             UseVanillaMixerGroup(gameObject, VanillaFrostKilnPrefabName);
             PieceManager.Instance.AddPiece(customPiece);
         }
@@ -834,6 +837,21 @@ namespace CorewoodAdditions
             foreach (AudioSource source in prefab.GetComponentsInChildren<AudioSource>(true))
             {
                 source.outputAudioMixerGroup = group;
+            }
+        }
+
+        // The bundle's copy of SmokeBall has no MeshRenderer, which Smoke.Awake needs, so borrow the game's own.
+        private static void UseVanillaSmoke(GameObject prefab)
+        {
+            SmokeSpawner vanilla = PrefabManager.Instance.GetPrefab(Smelters.CharcoalKiln)?.GetComponentInChildren<SmokeSpawner>(true);
+            if (vanilla == null || vanilla.m_smokePrefab == null)
+            {
+                Jotunn.Logger.LogWarning("[CoreWoodAdditions] No smoke found on " + Smelters.CharcoalKiln + "; " + prefab.name + " keeps its bundled smoke.");
+                return;
+            }
+            foreach (SmokeSpawner spawner in prefab.GetComponentsInChildren<SmokeSpawner>(true))
+            {
+                spawner.m_smokePrefab = vanilla.m_smokePrefab;
             }
         }
 
