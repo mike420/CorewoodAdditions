@@ -7,10 +7,20 @@
 </thead>
 <tbody>
   <tr>
+    <td>1.1.8</td>
+    <td>
+    <ul>
+      <li>Valheim 1.0.32 update.</li>
+      <li>Code refinement.</li>
+      <li>Asset Bundles rebuilt with Unity 6000.0.85f2.</li>
+    </ul>
+    </td>
+  </tr>
+  <tr>
     <td>1.1.7</td>
     <td>
     <ul>
-      <li>Fixed asset bundle load error.</li>
+      <li>Fixed asset bundle load error. Sorry!</li>
     </ul>
     </td>
   </tr>
